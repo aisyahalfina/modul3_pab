@@ -1,14 +1,14 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
     FlatList,
     Image,
-    Text,
-    TouchableOpacity,
-    View,
-    StyleSheet,
     Modal,
     Pressable,
     ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 
 const datas = [
@@ -19,7 +19,7 @@ const datas = [
         image:
             "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/08/telkom-indonesia-1200x600.jpg?lossy=2&strip=1&webp=1",
         description:
-            "Kegiatan ini bertujuan untuk memperkenalkan budaya digital di lingkungan kampus dan industri, dengan fokus pada penerapan teknologi baru di era transformasi digital.",
+            "Surabaya, Agustus 2024 - PT Telkom Indonesia mengadakan acara site visit untuk implementasi Digital Culture yang bertempat di Aula Telkom University Surabaya pada hari Jumat (23/08/2024). Acara ini merupakan bagian dari rangkaian program Satyalancana Wira Karya  yang dinilai langsung oleh Kementerian Komunikasi dan Informatika. Acara dimulai di Telkom Landmark Tower Surabaya dan dilanjutkan dengan kunjungan […]",
     },
     {
         id: 2,
@@ -27,7 +27,7 @@ const datas = [
         image:
             "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/08/kekayaan-intelektual-1200x600.jpg?lossy=2&strip=1&webp=1",
         description:
-            "Acara sosialisasi ini mengenalkan potensi kolaborasi antara mahasiswa dan startup di Bandung Techno Park untuk mengembangkan inovasi digital baru.",
+            "Surabaya, Agustus 2024 - Tak henti berkarya dan berguna dalam masyarakat, kali ini Telkom University Surabaya menunjukkan komitmennya dalam pengabdian masyarakat dengan mengimplementasikan sistem mixer audio digital di Masjid Al Hidayah, Surabaya pada Juli (28/07/2024). Sebagai bagian dari program pengabdian masyarakat yang bertujuan untuk meningkatkan kualitas suara dan kenyamanan jamaah saat beribadah. Implementasi mixer audio […]",
     },
     {
         id: 3,
@@ -36,49 +36,49 @@ const datas = [
         image:
             "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/08/motion-capture-1200x600.jpg?lossy=2&strip=1&webp=1",
         description:
-            "Laboratorium Motion ini mendukung penelitian di bidang animasi, virtual reality, dan motion capture untuk pengembangan konten kreatif mahasiswa.",
+            "Surabaya, Agustus 2024 - Telkom University Surabaya menggelar soft launching dan pengenalan Laboratorium Motion pada Kamis (01/08/2024) yang dihadiri oleh Wakil Direktur Bidang Admisi dan Marketing, Agoes Windarto S.T., M.M., serta direktur Summit Feature Sendirian Berhad, Mohammad Azlan bin Mohammed Shafie. Acara ini berlangsung meriah dengan kehadiran berbagai tamu undangan yang memiliki minat yang sama […]",
     },
     {
         id: 4,
         title: "Tingkatkan Kualitas Pengelolaan Jurnal Ilmiah: Telkom University Surabaya Gelar Workshop Migrasi Web Jurnal",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/05/workshop-migrasi-web-1200x600.jpg?lossy=2&strip=1&webp=1",
-        description: "Workshop ini bertujuan untuk meningkatkan kualitas dan profesionalitas pengelolaan jurnal ilmiah di lingkungan kampus melalui pelatihan migrasi sistem web jurnal ke platform yang lebih modern dan efisien.",
+        description: "Surabaya, Mei 2024 - Upaya meningkatkan kualitas dan efisiensi pengelolaan jurnal ilmiah menjadi satu hal yang diutamakan, oleh karenanya pada Jumat (17/05/2024) Telkom University Surabaya menyelenggarakan acara “Workshop Migrasi Web Jurnal Telkom University Surabaya”. Acara ini menghadirkan Yoga Dwi Arianda, S.T., yang menjabat sebagai Koordinator Publikasi Ilmiah dan Jurnal Ilmiah Kemdikbudristek, sebagai pemateri utama. Kepala […]",
     },
     {
         id: 5,
         title: "Menggali Potensi Desa: Telkom University Surabaya Mendukung UMKM di Tambak Kalisogo",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/03/Telkom-University-Surabaya-2-1200x600.jpg?lossy=2&strip=1&webp=1",
-        description: "Kegiatan ini merupakan bagian dari program pengabdian masyarakat Telkom University Surabaya yang mendukung pengembangan UMKM lokal di Desa Tambak Kalisogo melalui pelatihan digital marketing dan pemanfaatan teknologi.",
+        description: "Surabaya, Maret 2024 - Desa Tambak Kalisogo, Sidoarjo menjadi semarak pada 18 Januari 2024 lalu saat Tim Telkom University Surabaya yang dipimpin oleh Achmad Muzakki S.kom., M.kom bersama anggotanya Fidi Wincoko Putro, S.ST., M.Kom dan Tita Ayu Rospricilia, S.Kom., M.Kom menyelenggarakan kegiatan pengabdian masyarakat (pengmas) yang bertujuan untuk mengenalkan aplikasi untuk mempermudah akses informasi serta […]",
     },
     {
         id: 6,
         title: "Telkom University Surabaya Hadirkan Inovasi Pengganti Bantalan Roda Semi Otonom Tank Leopard berbasis Electric Forklift Khusus untuk Penguatan Alutsista TNI",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/02/tank-leopard.jpg?lossy=2&strip=1&webp=1",
-        description: "Inovasi ini menghadirkan solusi teknologi berbasis electric forklift sebagai pengganti bantalan roda semi otonom Tank Leopard, mendukung kemandirian industri pertahanan nasional dan penguatan alutsista TNI.",
+        description: "Surabaya, Februari 2024 - Seiring perubahan geopolitik strategis yang terjadi baik di tingkat global juga regional mendorong seluruh negara termasuk Indonesia untuk memperkuat keamanan teritorinya. Salah satu bagian terpenting yakni perlengkapan Alat Utama Sistem Senjata Tentara Nasional Indonesia (Alutsista) TNI sebagai gigi kekuatan negara. Karenanya, urgensi pembaruan alusista menjadi agenda penting sejak banyaknya pelanggaran batas […]",
     },
     {
         id: 7,
         title: "Sosialisasi PKM 2024 Bersama Tim Pemenangan Tel-U Surabaya",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/02/pkm-2024-1-1200x600.jpeg?lossy=2&strip=1&webp=1",
-        description: "Sosialisasi ini mengajak mahasiswa untuk memahami lebih dalam tentang Program Kreativitas Mahasiswa (PKM) 2024, serta strategi penyusunan proposal yang berpotensi lolos pendanaan dari Kemendikbudristek.",
+        description: "Surabaya, Februari 2024 - Program Kreativitas Mahasiswa (PKM) 2024 datang lagi, siapkah dirimu? PKM sebagai sebuah wadah dalam memfasilitasi potensi yang dimiliki mahasiswa Indonesia untuk mengembangkan ide, gagasan, serta ilmu yang telah dipelajari di perkuliahan kepada masyarakat. Program Kreativitas Mahasiswa menjadi langkah strategis dalam menciptakan lingkungan pembelajaran yang inspiratif. Ini merupakan kompetensi bergengsi bagi mahasiswa […]",
     },
     {
         id: 8,
         title: "Transformasi Digital Al-Barra Studio Melalui Pembuatan Website oleh Institut Teknologi Telkom Surabaya",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2023/11/transformasi-digital.jpg?lossy=2&strip=1&webp=1",
-        description: "Melalui kegiatan ini, mahasiswa ITTelkom Surabaya membantu Al-Barra Studio bertransformasi digital dengan membangun website profesional untuk memperluas jangkauan bisnis dan meningkatkan daya saing di era digital.",
+        description: "Surabaya, November 2023 - Transformasi digital semakin meluas ke berbagai bidang dan menjadi kunci utama untuk mendukung perkembangan usaha di era ini. Al-Barra Studio di Kota Malang turut merasakan dampak positif dari transformasi digital ini, berkat kolaborasi dengan Tim Pengabdian kepada Masyarakat Institut Teknologi Telkom Surabaya. Tim Pengabdian kepada Masyarakat Institut Teknologi Telkom Surabaya mengunjungi […]",
     },
     {
         id: 9,
         title: "Program Pengabdian Masyarakat Telkom University Surabaya Bantu UMKM Desa Panjunan Go Digital dan Raih Pasar Internasional",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/09/umkm-go-digital-1200x600.jpg?lossy=2&strip=1&webp=1",
-        description: "Program ini membantu UMKM di Desa Panjunan untuk melakukan transformasi digital melalui pelatihan e-commerce dan pemasaran global, sehingga produk lokal dapat menjangkau pasar internasional.",
+        description: "Surabaya, September 2024 – Telkom University Kampus Surabaya melalui program Pengabdian kepada Masyarakat telah berhasil memberikan dampak signifikan terhadap Usaha Mikro, Kecil, dan Menengah (UMKM) di Desa Panjunan, Gresik. Program ini dipimpin oleh Arni Muarifah Amri, S.T., M.T., dan didukung oleh anggota tim yang terdiri dari Dr. Dyah Putri Rahmawati, Dewi Rahmawati, S.Kom., M.Kom., serta para mahasiswa seperti Deo Farady Santoso, Devit Erlingga Arafiudin, Yemima Alda Puturuhu, Raihan Siyun, dan Evi Fitriya.",
     },
     {
         id: 10,
         title: "Workshop Social Media Marketing dari INDIBIZ Memberdayakan Pedagang Lokal",
         image: "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/07/social-media-marketing-1-1200x600.jpg?lossy=2&strip=1&webp=1",
-        description: "Workshop ini menghadirkan tim dari INDIBIZ untuk memberikan pelatihan kepada para pedagang lokal mengenai strategi pemasaran digital melalui media sosial agar dapat memperluas pasar dan meningkatkan penjualan.",
+        description: "Surabaya, Juli 2024 – Selasa (16/07/2024), Telkom University Surabaya menjadi tempat diselenggarakannya Workshop Social Media Marketing oleh INDIBIZ. Acara ini bertujuan untuk membekali para pedagang di Sentra Wisata Kuliner (SWK) Ketintang Surabaya dengan keterampilan penting untuk memanfaatkan media sosial sebagai alat pemasaran yang efektif. Menyadari bahwa pasar utama para pedagang adalah mahasiswa yang merupakan pengguna aktif media sosial, inisiatif ini bertujuan untuk meningkatkan strategi promosi mereka.",
     },
 ];
 
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     },
     modalContainer: {
         width: "80%",
-        height: "58%",
+        height: "65%",
         backgroundColor: "#fff",
         borderRadius: 10,
         padding: 20,
